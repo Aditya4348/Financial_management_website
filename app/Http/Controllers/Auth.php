@@ -44,7 +44,7 @@ class Auth extends Controller
             return redirect()->route('admin.index');
         }
 
-        return redirect()->route('petugas');
+        return redirect()->route('user.dashboard');
     }
 
     public function logout(Request $request)

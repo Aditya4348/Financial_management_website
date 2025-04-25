@@ -11,6 +11,7 @@ class transaksi extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'jenis_transaksi',
         'jumlah',
         'deskripsi',

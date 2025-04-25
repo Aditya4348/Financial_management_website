@@ -14,7 +14,7 @@ class Akulasi extends Seeder
     public function run(): void
     {
         transaksi::create([
-            'user_id' => 6,
+            'user_id' => 8,
             'jenis_transaksi' => 'masuk',
             'jumlah' => 500000,
             'tanggal_transaksi' => '2025-04-01',
@@ -22,7 +22,7 @@ class Akulasi extends Seeder
         ]);
 
         transaksi::create([
-            'user_id' => 6,
+            'user_id' => 8,
             'jenis_transaksi' => 'keluar',
             'jumlah' => 250000,
             'tanggal_transaksi' => '2025-04-03',
@@ -30,7 +30,7 @@ class Akulasi extends Seeder
         ]);
 
         transaksi::create([
-            'user_id' => 6,
+            'user_id' => 8,
             'jenis_transaksi' => 'masuk',
             'jumlah' => 750000,
             'tanggal_transaksi' => '2025-04-05',

@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth;
 use App\Http\Controllers\admin;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\user\UserController;
 
 
 Route::resource('login', Auth::class);
@@ -22,22 +23,22 @@ Route::middleware(['auth', 'role:Admin'])->prefix('admin')->group(function () {
 })->name('admin');
 
 
+Route::middleware(['auth', 'role:User'])->prefix('User')->group(function () {
 
-// User Dashboard Routes
-Route::prefix('User')->name('user.')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('user.dashboard');
-    })->name('dashboard');
+    // Page Dashboard
+    Route::get('/dashboard', [UserController::class, 'index'])->name('user.dashboard');
 
-    Route::get('/history', function () {
-        return view('user.history');
-    })->name('history');
+    // page histori
+    Route::get('/histori', [UserController::class, 'indexHistori'])->name('user.histori');
+    Route::get('/histori/{id}', [UserController::class, 'editHistori'])->name('user.histori.edit');
+    Route::put('/histori/{id}/edit', [UserController::class, 'updateHistori'])->name('user.histori.update');
+    Route::delete('/histori/{id}/Delete', [UserController::class, 'destroyHistori'])->name('user.histori.destroy');
 
-    Route::get('/settings', function () {
-        return view('user.settings');
-    })->name('settings');
+    // Page Transaksi
+    Route::get('/transaksi', [UserController::class, 'createTransaksi'])->name('user.Transaksi.create');
+    Route::post('/transaksi/create', [UserController::class, 'storeTransaksi'])->name('user.Transaksi.store');
 
-    Route::get('/transaksi', function () {
-        return view('user.transaksi');
-    })->name('transaksi');
-});
+    
+})->name('user');
+
+
