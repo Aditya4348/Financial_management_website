@@ -10,7 +10,7 @@ use App\Http\Controllers\user\UserController;
 
 Route::resource('login', Auth::class);
 Route::get('/', [Auth::class, 'index']);
-Route::post('/', [Auth::class, 'store'])->name('login.store');
+Route::post('/login', [Auth::class, 'store'])->name('login.store');
 Route::post('/logout', [Auth::class, 'logout'])->name('logout');
 
 
@@ -35,8 +35,13 @@ Route::middleware(['auth', 'role:User'])->prefix('User')->group(function () {
     Route::delete('/histori/{id}/Delete', [UserController::class, 'destroyHistori'])->name('user.histori.destroy');
 
     // Page Transaksi
-    Route::get('/transaksi', [UserController::class, 'createTransaksi'])->name('user.Transaksi.create');
+    Route::get('/transaksi/{id}', [UserController::class, 'createTransaksi'])->name('user.Transaksi.create');
     Route::post('/transaksi/create', [UserController::class, 'storeTransaksi'])->name('user.Transaksi.store');
+
+    
+    // Page Transaksi
+    Route::get('/Settings/{id}', [UserController::class, 'showSettings'])->name('user.Setting.show');
+    Route::Put('/Settings/edit/{id}', [UserController::class, 'updateSettings'])->name('user.Setting.update');
 
     
 })->name('user');

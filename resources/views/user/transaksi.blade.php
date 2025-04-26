@@ -9,11 +9,11 @@
             <h2 class="text-2xl font-bold text-gray-800">Form Transaksi</h2>
         </div>
 
-        <form method="POST" action="{{route('user.Transaksi.store')}}">
+        <form method="POST" action="{{route('user.Transaksi.store', )}}">
             @csrf
 
             {{-- hidden --}}
-           <input type="text" id="tanggal" name="user_id" value="{{$data->user_id}}" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+           <input type="hidden" id="tanggal" name="user_id" value="{{$data->id}}" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
 
             <!-- Tanggal -->
             <div class="mb-6">
@@ -37,8 +37,8 @@
                 <label for="jenis_transaksi" class="block text-sm font-medium text-gray-700 mb-2">Jenis Transaksi</label>
                 <select id="jenis_transaksi" name="jenis_transaksi" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                     <option value="">-- Pilih Jenis --</option>
-                    <option value="masuk">Pengeluaran</option>
-                    <option value="keluar">Pemasukan</option>
+                    <option value="keluar">Pengeluaran</option>
+                    <option value="masuk">Pemasukan</option>
                 </select>
             </div>
 

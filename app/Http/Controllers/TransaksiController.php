@@ -46,10 +46,10 @@ class TransaksiController extends Controller
         if ($data) {
             transaksi::create($data);
 
-            return redirect()->route('')->with('', '');
+            return redirect()->route('user.dashboard')->with('succes', 'Transaksi Berhasil Ditambahkan');
         }
 
-        return redirect()->route('')->with('', '');
+        return back()->with('error', 'Transaksi Gagal Ditambahkan');
     }
 
     

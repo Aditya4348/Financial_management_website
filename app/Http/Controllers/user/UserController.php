@@ -17,16 +17,17 @@ class UserController extends Controller
         // Mengambil total uang masuk dan total uang keluar
         $totalTransaksiMasuk = transaksi::where('jenis_transaksi', 'masuk')->sum('jumlah');
         $totalTransaksiKeluar = transaksi::where('jenis_transaksi', 'keluar')->sum('jumlah');
-        $data = transaksi::orderBy('created_at', 'desc')->limit(5)->get();
+        $data = transaksi::orderBy('created_at', 'desc')->limit(4)->get();
 
-        return view('user.dashboard',compact('data','totalTransaksiKeluar', 'totalTransaksiMasuk'));
+        return view('user.dashboard', compact('data', 'totalTransaksiKeluar', 'totalTransaksiMasuk'));
 
     }
 
-    public function indexHistori(){
+    public function indexHistori()
+    {
         $data = transaksi::orderBy('created_at', 'desc')->paginate(8);
-        
-        return view('user.history',compact('data'));
+
+        return view('user.history', compact('data'));
     }
 
     public function editHistori(string $id)
@@ -44,7 +45,7 @@ class UserController extends Controller
             'tanggal_transaksi' => 'nullable|date',
         ]);
 
-        if($validate){
+        if ($validate) {
             $data = transaksi::find($id);
             $data->jenis_transaksi = $validate['jenis_transaksi'];
             $data->jumlah = $validate['jumlah'];
@@ -52,17 +53,17 @@ class UserController extends Controller
             $data->tanggal_transaksi = $validate['tanggal_transaksi'];
             $data->save();
 
-            return redirect()->route('user.histori')->with('succes','Data Berhasil Diupdate');
+            return redirect()->route('user.histori')->with('success', 'Data Berhasil Diupdate');
         }
 
-        
-        return back()->with('error','Data Gagal Diupdate');
+
+        return back()->with('error', 'Data Gagal Diupdate');
     }
 
     public function destroyHistori(string $id)
     {
         transaksi::find($id)->delete();
-        return back()->with('succes', 'Data Berhasil Dihapus');
+        return back()->with('success', 'Data Berhasil Dihapus');
     }
 
     /**
@@ -71,7 +72,7 @@ class UserController extends Controller
     public function createTransaksi($id)
     {
         $data = transaksi::find($id);
-        return view('user.transaksi', compact('$data'));
+        return view('user.transaksi', compact('data'));
     }
 
     /**
@@ -87,46 +88,47 @@ class UserController extends Controller
             'tanggal_transaksi' => 'required|date',
         ]);
 
-        if($validate){
+        if ($validate) {
             transaksi::create($validate);
 
-            return redirect()->route('user.dashboard')->with('succes','Data Berhasil DiTambahkan');
+            return redirect()->route('user.dashboard')->with('success', 'Transaksi Berhasil');
 
         }
 
-        return back()->with('error','Data Gagal DiTambahkan');
-        
+        return back()->with('error', 'Transaksi Gagal');
+
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function showSettings(string $id)
     {
-        //
+        $data = User::find($id);
+        return view('user.settings', compact('data'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function updateSettings(Request $request, $id)
     {
-        //
-    }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,'.$id
+        ]);
+
+        if ($validated) {
+            $data = User::find($id);
+
+            // Update data admin
+            $data->name = $validated['name'];
+            $data->email = $validated['email'];
+            // Simpan perubahan
+            $data->save();
+            return back()->with('success','Data Berhasil Diubah');
+        }
+
+        return back()->with('error','Data Gagal Diubah');
     }
 }

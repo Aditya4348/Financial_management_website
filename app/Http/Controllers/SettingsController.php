@@ -23,6 +23,7 @@ class SettingsController extends Controller
     {
         // Mengambil data admin yang sedang login
         $admin = Auth::user();
+        dd($admin);
         $data = User::find($admin->id);
 
         

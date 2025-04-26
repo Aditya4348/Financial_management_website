@@ -32,7 +32,8 @@
                         <i class="fas fa-chevron-down ml-auto transition-transform duration-300" id="dropdownIcon"></i>
                     </button>
                     <div id="transactionMenu" class="hidden w-full bg-white shadow-inner">
-                        <a href="{{route('user.Transaksi.create', auth()->user()->id)}}" onclick="showScreen('depositScreen')"
+                        <a href="{{route('user.Transaksi.create', ['id' => auth()->user()->id])}}"
+                            onclick="showScreen('depositScreen')"
                             class="flex items-center px-10 py-2 text-gray-600 hover:bg-blue-50 hover:text-blue-500">
                             <i class="fas fa-arrow-down mr-3"></i>
                             <span>Transaksi</span>
@@ -45,16 +46,20 @@
                     <i class="fas fa-history mr-3"></i>
                     <span>History</span>
                 </a>
-                <a href="#"
+                <a href="{{route('user.Setting.show', ['id' => auth()->user()->id])}}"
                     class="flex items-center px-6 py-3 text-gray-600 hover:bg-blue-50 hover:text-blue-500">
                     <i class="fas fa-cog mr-3"></i>
                     <span>Settings</span>
                 </a>
-                <a href="#"
-                    class="flex items-center px-6 py-3 text-gray-600 hover:bg-blue-50 hover:text-blue-500">
-                    <i class="fas fa-sign-out-alt mr-3"></i>
-                    <span>Logout</span>
-                </a>
+                <form action="{{ route('logout') }}" method="POST"
+                    class="flex items-center py-3 px-4 text-gray-300 hover:bg-blue-50 mt-auto rounded-md transition duration-200 ease-in-out">
+                    @csrf
+                    <button type="submit"
+                        class="flex items-center text-sm font-semibold text-white py-2 px-6 rounded-md bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-opacity-50">
+                        <i class="fas fa-sign-out-alt mr-3"></i>
+                        Logout
+                    </button>
+                </form>
             </nav>
         </div>
 
